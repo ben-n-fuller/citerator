@@ -1,29 +1,39 @@
 #include <stdio.h>
 #include "citerator/array_iter.h"
-#include "citerator/func.h"
-#include "citerator/iterator.h"
+
+#define PI 3.14159265
 
 bool filter_odd(void *context, const void *input) {
     (void)context;
-
     return *(int *)input % 2 == 0;
+}
+
+void map_times_pi(void *context, const void *input, void *output) {
+    (void)context;
+    *(double *)output = *(const int *)input * PI;
+}
+
+void sum_double(void *current, const void *next) {
+    *(double *)current += *(const double *)next;
 }
 
 int main(void) {
     Array arr = array_create(sizeof(int));
-    for (size_t i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
         array_push(&arr, &i);
     }
 
-    Iterator it = array_iter(&arr);
-    Iterator filtered = iter_filter(it, predicate_create(filter_odd));
-    
-    const void* curr_value;
-    while (iter_next(&filtered, &curr_value)) {
-        printf("%i\n", *(const int *)curr_value);
-    }
+    Reducer sum = (Reducer){ .current = &(double){0}, .apply = sum_double };
 
-    iter_destroy(&filtered);
+    Iterator pipeline = iter_pipeline(
+        array_iter(&arr), 
+        filter(predicate_create(filter_odd)),
+        map(sizeof(double), transform_create(map_times_pi)),
+        take(3)
+    );
+
+    iter_reduce(pipeline, sum);
+    printf("Sum: %f\n", *(const double *)sum.current);
     array_free(&arr);
 
     return 0;
