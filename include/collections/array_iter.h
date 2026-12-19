@@ -2,7 +2,7 @@
 #define ARRAY_ITER_H
 
 #include "citerator/iterator.h"
-#include "citerator/array.h"
+#include "collections/array.h"
 
 typedef struct {
     const Array *arr;

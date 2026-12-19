@@ -1,9 +1,9 @@
 #include <stdio.h>
-#include "citerator/array_iter.h"
+#include "collections/array_iter.h"
 
 #define PI 3.14159265
 
-bool filter_odd(void *context, const void *input) {
+bool filter_even(void *context, const void *input) {
     (void)context;
     return *(int *)input % 2 == 0;
 }
@@ -23,17 +23,17 @@ int main(void) {
         array_push(&arr, &i);
     }
 
-    Reducer sum = (Reducer){ .current = &(double){0}, .apply = sum_double };
+    Reducer sum = (Reducer){ .value = &(double){0}, .apply = sum_double };
 
     Iterator pipeline = iter_pipeline(
         array_iter(&arr), 
-        filter(predicate_create(filter_odd)),
+        filter(predicate_create(filter_even)),
         map(sizeof(double), transform_create(map_times_pi)),
         take(3)
     );
 
     iter_reduce(pipeline, sum);
-    printf("Sum: %f\n", *(const double *)sum.current);
+    printf("Sum: %f\n", *(const double *)sum.value);
     array_free(&arr);
 
     return 0;

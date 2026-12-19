@@ -1,4 +1,4 @@
-#include "citerator/array.h"
+#include "collections/array.h"
 #include <string.h>
 
 Array array_create(size_t element_size) {

@@ -70,14 +70,14 @@ static inline Iterator iter_apply(IteratorTransform transform, Iterator it) {
 
 typedef void (*ReducerFn)(void*, const void*);
 typedef struct {
-    void *current;
+    void *value;
     ReducerFn apply;
 } Reducer;
 
 void iter_reduce(Iterator, Reducer);
 
 static inline void reducer_apply(Reducer acc, const void* next) {
-    acc.apply(acc.current, next);
+    acc.apply(acc.value, next);
 }
 
 #endif // ITERATOR_H

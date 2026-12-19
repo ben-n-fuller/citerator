@@ -1,4 +1,4 @@
-#include "citerator/array_iter.h"
+#include "collections/array_iter.h"
 
 static bool array_next(void *state, void *out) {
     ArrayIterState *iter_state = (ArrayIterState *)state;

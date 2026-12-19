@@ -5,11 +5,13 @@ This library includes a basic C implementation of .NET LINQ-style collection ope
 
 ```c
 Iterator pipeline = iter_pipeline(
-    array_iter(&arr), 
-    filter(predicate_create(filter_odd)),
-    map(sizeof(double), transform_create(map_times_pi)),
-    take(3)
+    array_iter(&arr),                                       // Iterator source
+    filter(predicate_create(filter_odd)),                   // Filter
+    map(sizeof(double), transform_create(map_times_pi)),    // Transform
+    take(3)                                                 // Take
 );
+
+iter_reduce(pipeline, sum);                                 // Reduce
 ```
 
 ## TODO
