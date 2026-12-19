@@ -1,18 +1,30 @@
 #include <stdio.h>
-#include "citerator/array.h"
+#include "citerator/array_iter.h"
+#include "citerator/func.h"
+#include "citerator/iterator.h"
 
-void print_array_element_int(void *context, const void* input) {
+bool filter_odd(void *context, const void *input) {
     (void)context;
-    const int val = *(const int*)input;
-    printf("%i\n", val);
+
+    return *(int *)input % 2 == 0;
 }
 
 int main(void) {
     Array arr = array_create(sizeof(int));
-    array_push(&arr, &(int){1});
-    array_push(&arr, &(int){2});
-    array_push(&arr, &(int){3});
-    array_foreach(&arr, action_create(print_array_element_int));
+    for (size_t i = 0; i < 10; i++) {
+        array_push(&arr, &i);
+    }
+
+    Iterator it = array_iter(&arr);
+    Iterator filtered = iter_filter(it, predicate_create(filter_odd));
+    
+    const void* curr_value;
+    while (iter_next(&filtered, &curr_value)) {
+        printf("%i\n", *(const int *)curr_value);
+    }
+
+    iter_destroy(&filtered);
     array_free(&arr);
+
     return 0;
 }
