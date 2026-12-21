@@ -15,7 +15,10 @@ iter_reduce(pipeline, sum);                                 // Reduce
 ```
 
 ## TODO
+### Collections
+Add hash maps, linked lists, other iterable data structures.
 
+### Iterable
 Add the `Iterable` concept, so the definition of the iterator can be separated from its execution, and the same iterable definition can be used multiple times. 
 
 * Define the `Iterable` that includes the context `void *` ref, and a factory function that returns the `Iterator` itself.
