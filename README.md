@@ -14,6 +14,14 @@ Iterator pipeline = iter_pipeline(
 iter_reduce(pipeline, sum);                                 // Reduce
 ```
 
+## Make
+
+```bash
+make            # build and link
+make clean      # clean build directory
+make example    # build the example main
+```
+
 ## TODO
 ### Collections
 Add hash maps, linked lists, other iterable data structures.
